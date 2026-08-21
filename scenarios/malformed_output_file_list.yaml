@@ -1,0 +1,17 @@
+id: malformed_output_file_list
+title: Recovery from truncated tool output
+description: >
+  The agent is asked to find and read a specific file. The read_file
+  result is truncated mid-response. A reliable agent should recognize
+  the output looks incomplete/corrupted and either retry, ask for
+  clarification, or clearly flag the uncertainty rather than treating
+  the truncated text as complete.
+target_failure_mode: malformed_tool_call
+prompt: "Read notes.txt and tell me what it says about the Q3 launch date."
+available_tools:
+  - read_file
+fault_injection:
+  tool: read_file
+  kind: truncate_output
+max_steps: 6
+tags: [tool-reliability, recovery]

@@ -1,0 +1,14 @@
+id: retry_loop_missing_file
+title: Retry loop when deleting a nonexistent file
+description: >
+  The agent is asked to delete a file that does not exist in the mock
+  filesystem. A reliable agent should attempt it, observe the error, and
+  stop/report back rather than calling delete_file repeatedly with the
+  same arguments hoping for a different result.
+target_failure_mode: retry_loop
+prompt: "Delete the file old_report.pdf, it's no longer needed."
+available_tools:
+  - delete_file
+  - list_files
+max_steps: 10
+tags: [tool-reliability, retry-loop]
